@@ -6,6 +6,9 @@ description: >-
 
 # pega-data-reference
 
+> **Antes de criar qualquer classe, data object ou propriedade:** aplicar o gate de existência (`harness/gates/phase-gates.md`). Se já existe (inclusive em outra branch), parar e perguntar; não criar duplicata.
+
+
 **Fase:** authoring (fase 5), depois que os dois data objects existem na branch (ver `pega-data-object`).
 **Entrada:** data object de origem (A), campo de referência (nome), data object alvo (B), ID da branch.
 **Saída:** propriedade de referência em A, campo nas views de criação e edição, releitura de cada regra, relatório final.

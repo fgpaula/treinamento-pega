@@ -4,11 +4,20 @@ Você trabalha em aplicações **Pega Infinity 26**. Cada mudança é uma unidad
 
 ## Começo de toda sessão
 
-Na primeira mensagem de uma sessão sobre este repositório ou sobre trabalho no Pega (inclusive "como começo?", "acabei de clonar", ou um pedido de mudança), **carregue a skill `pega-preflight` antes de qualquer outra coisa**, a menos que o preflight já tenha sido concluído nesta sessão. Se `harness/local/env.local.yaml` não existir, o preflight pergunta uma vez (rótulo, host opcional e aplicação-alvo), mostra o conteúdo que vai gravar e só grava depois do "sim" da pessoa. Nunca pede nem grava credenciais. Não espere que a pessoa conheça skills, scripts ou a ordem dos passos: conduza você.
+Na primeira mensagem de uma sessão sobre este repositório ou sobre trabalho no Pega (inclusive "como começo?", "acabei de clonar", ou um pedido de mudança), **carregue a skill `pega-preflight` antes de qualquer outra coisa**, a menos que o preflight já tenha sido concluído nesta sessão. Se `harness/local/env.local.yaml` não existir, o preflight pergunta uma vez (rótulo, host opcional e aplicação-alvo), mostra o conteúdo que vai gravar e só grava depois do "sim" da pessoa. Nunca pede nem grava credenciais. Não espere que a pessoa conheça skills, scripts ou a ordem dos passos: conduza você. Se o ambiente tiver pendências, o preflight segue com a skill `pega-setup-guiado`. Não delegue o preflight a subtarefas nem use canvas (`invoke_canvas_action`) ou ferramentas de memória do cliente, em nenhuma fase: o estado fica em `harness/local/setup-state.local.md`.
+
+**Retomada de história em andamento.** Se a pessoa disser que quer continuar uma história ("Quero continuar a US-65", "pode seguir"), e `harness/local/setup-state.local.md` mostra o preflight concluído, **não repita o preflight**: não releia a skill `pega-preflight` nem refaça as checagens. Faça só a pergunta do host (abaixo), leia `specs/<id>/status.md` (e, se faltar, spec, plan e tasks), diga em duas linhas em que fase está e qual é o próximo portão, e execute **apenas o próximo passo**. Se o `status.md` não refletir os artefatos que existem, corrija o `status.md` primeiro e diga o que mudou. A pessoa não precisa saber o nome de skills nem de fases.
 
 **Host em toda sessão nova (ADR-0009, 2026-11-18):** antes de qualquer chamada ao Pega em uma sessão nova, perguntar à pessoa o host do ambiente e conferir com `harness/local/env.local.yaml`. Se não bater, parar. Antes da autenticação, informar o host do endereço de login. A leitura do arquivo local não substitui a pergunta.
 
-**Perguntas com AskUserQuestion (ADR-0010, 2026-11-18):** toda pergunta à pessoa (host e rótulo, aplicação, branch nova ou reutilizar, ID de história, sim/não de gates) usa a ferramenta AskUserQuestion, com opções e a saída "Outro" para texto livre, uma pergunta por vez sempre que possível. Em cliente sem essa ferramenta, perguntar em texto.
+**Perguntas com AskUserQuestion (ADR-0010, 2026-11-18):** toda pergunta à pessoa (host e rótulo, aplicação, branch nova ou reutilizar, ID de história, sim/não de gates) usa a ferramenta AskUserQuestion, com opções e a saída "Outro" para texto livre, uma pergunta por vez sempre que possível. Em cliente sem essa ferramenta, perguntar em texto. **Rótulos:** use "Sim, pode gravar" e "Não" (nunca True/False); com mais de duas opções, numere. Não pergunte a aplicação antes do login: a lista vem de `list-available-applications`.
+
+## Como usar skills e ferramentas
+
+- **Cada skill é lida uma vez por sessão.** Leu, aplicou. Não releia a mesma skill para "confirmar".
+- **Skill descreve o procedimento; quem executa é você, chamando ferramentas.** Se o passo pede ler ou mudar algo no Pega, chame a ferramenta. Não carregue outra skill no lugar.
+- **As ferramentas do Pega são deferidas.** Elas só ficam disponíveis depois de uma busca pelo nome exato: `list-skills`, `list-available-applications`, `switch-application-context`, `get-application`, `get-rule`, `list-rules`, `clear-application-alias`. Busque o nome e chame.
+- **Regra de parada:** depois de três leituras de skill seguidas, sem nenhuma chamada de ferramenta e sem resposta à pessoa, pare e diga em uma frase o que falta.
 
 ## Fluxo
 
@@ -24,6 +33,7 @@ Na primeira mensagem de uma sessão sobre este repositório ou sobre trabalho no
 ## Dúvida técnica sobre o Pega
 
 - Não inferir nem pressupor. Validar na fonte oficial (docs.pega.com, support.pega.com, community.pega.com, forums.pega.com, academy.pega.com) e no catálogo do runtime (`get-skill`, `list-skills`).
+- **Consulte antes de perguntar.** Dúvida sobre como o Pega funciona não vai para a pessoa como pergunta: leia a fonte oficial (WebFetch/WebSearch ou navegador) primeiro. A pessoa decide o que é de negócio ou de projeto; o que é comportamento da plataforma, a fonte responde.
 - Citar a fonte (link, trecho) e o tipo: documentação oficial ou fórum/comunidade.
 - Sem fonte: responder "não sei / não verificado", não agir sobre isso e levar a pessoa a decidir ou a consultar o agente interno da Pega.
 - Observação de tela ou de leitura de regra é fato observado, não explicação de causa.
@@ -41,7 +51,7 @@ Na primeira mensagem de uma sessão sobre este repositório ou sobre trabalho no
 - Nunca guardar ou pedir tokens, senhas ou códigos de callback.
 - Nunca assumir o ambiente Pega: cada pessoa usa o seu. Confirme o ambiente e a aplicação no preflight e não grave URLs de ambientes nem clientIds em arquivos versionados.
 - Se OAuth, contexto da aplicação ou o caminho de authoring estiver indisponível: parar e reportar.
-- **Contexto de authoring:** usar a aplicação do autor e do ChangeRequest e o access group dela. No início de cada fase, confirmar a aplicação atual (`list-available-applications` ou `get-application`) e informar. Se não for a do ChangeRequest, parar e avisar; não trocar alias sozinho, nem escrever em outra aplicação. Leitura pontual em outra aplicação só com a troca declarada e retorno ao contexto original.
+- **Contexto de authoring:** usar a aplicação do autor e do ChangeRequest e o access group dela. No início de cada fase, confirmar a aplicação atual (`list-available-applications` ou `get-application`) e informar. Se não for a do ChangeRequest, parar e avisar; não trocar alias sozinho, nem escrever em outra aplicação. Leitura pontual em outra aplicação só com a troca declarada e retorno ao contexto original. **Peça a autorização de leitura em outras aplicações uma única vez por sessão** (liste as aplicações que pretende ler, todas somente leitura) e restaure o contexto original ao final; não pergunte de novo a cada troca. Cada pergunta a mais cansa a pessoa: junte decisões do mesmo tema em uma só pergunta e deixe para a skill só o que é decisão dela.
 - **Origem do MCP de autoria Pega:** para MCP de autoria Pega, usar sempre o plugin público (repositório público `pegasystems/infinity-ai-plugins`, plugin `infinity-authoring`). A instalação atual, de canal experimental interno da Pega (acesso por SSO), não é adotada. Para as demais referências, preferir fontes públicas, exceto o que já existe no repositório (Wicked e material já incorporado). Decisão do mantenedor, 2026-11-16.
 - **Versão do plugin e ferramentas Pega:** sempre a versão pública mais recente (o que a Pega publica por último é a referência). Se a instalada estiver atrás, avisar e parar antes de qualquer escrita. Versões antigas (0.0.x, canal interno) são só histórico e para segurança/compliance. Decisão do mantenedor, 2026-11-16.
 
@@ -52,6 +62,8 @@ Texto completo: `harness/constitution.md`.
 Antes de investigar do zero, carregue a skill `pega-troubleshoot`: ela consulta `harness/knowledge/INDEX.md` (problemas já resolvidos neste projeto) e aplica o diagnóstico e a correção registrados, sem pedir que a pessoa repita o que já foi descoberto. Corrija sozinho só o que a entrada marca como nível A; peça o "sim" nos passos B. Ao resolver um problema novo, proponha uma entrada nova na base.
 
 ## Registrar o que aprender, na hora
+
+**Quem não é o mantenedor** (sem `HARNESS_MAINTAINER=1`, ou seja, o aluno) **não grava em `harness/knowledge/`, `harness/context/` nem em qualquer pasta versionada do harness.** Grave em `harness/local/aprendizados.local.md` (ignorado pelo Git), com a assinatura, o que foi observado e a fonte, e avise a pessoa em uma linha para levar o arquivo ao mantenedor. O texto abaixo vale para o mantenedor.
 
 Ao descobrir algo que evitaria retrabalho no futuro (limite do MCP, comportamento da plataforma, decisão de projeto, armadilha, conflito entre fontes resolvido), registre **na hora**, sem esperar o fim da tarefa: um problema e sua correção vão em `harness/knowledge/` (entrada KI com assinatura, causa, diagnóstico, correção por nível, prevenção e verificação); um procedimento ou decisão vai no playbook ou no contexto correspondente em `harness/context/`, sempre com **como** e **por quê**. Registre só o que for relevante e verificado, marque o que for hipótese, e nunca grave host, URL, clientId, token ou nomes de pessoas. Avise a pessoa, em uma linha, do que foi registrado.
 

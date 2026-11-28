@@ -53,7 +53,7 @@ Intake → Spec → Discovery → Plano de authoring ──(aprovação)──�
 
 | Papel | Escreve no Pega? | Skills principais |
 |---|---|---|
-| pega-orchestrator | não | pega-preflight, roteamento |
+| pega-orchestrator | não | pega-preflight, pega-setup-guiado, roteamento |
 | pega-intake | não | pega-intake-workbench, pega-intake-agile-studio |
 | pega-spec-author | não | speckit-*, pega-spec-to-authoring-plan |
 | pega-discovery | não | pega-discovery |

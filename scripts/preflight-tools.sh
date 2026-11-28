@@ -140,6 +140,38 @@ if [ -n "$OFFICIAL_RO" ] && git -C "$ROOT" rev-parse --is-inside-work-tree >/dev
   if [ "$(git -C "$ROOT" config core.hooksPath 2>/dev/null)" = ".githooks" ]; then record "hook-pre-push" "OK" "rec" "core.hooksPath = .githooks"; else record "hook-pre-push" "NEEDS_USER_ACTION" "rec" "hook pre-push inativo: rode ./scripts/setup-readonly.sh" "KI-023"; fi
 fi
 
+# Repositório próprio da pessoa e segredos locais fora do Git (backlog preflight v0.3).
+if git -C "$ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  if git -C "$ROOT" remote get-url origin >/dev/null 2>&1; then
+    record "repo-proprio" "OK" "req" "origin configurado (repositório próprio)"
+  elif [ "${HARNESS_MAINTAINER:-0}" = "1" ]; then
+    record "repo-proprio" "OK" "req" "modo mantenedor (HARNESS_MAINTAINER=1)"
+  else
+    record "repo-proprio" "NEEDS_USER_ACTION" "req" "sem origin: rode ./scripts/new-student-repo.sh <url-do-seu-repositorio-vazio>" "KI-034"
+  fi
+  if git -C "$ROOT" check-ignore -q harness/local/env.local.yaml 2>/dev/null; then
+    record "env-local-ignorado" "OK" "req" "harness/local/ está no .gitignore"
+  else
+    record "env-local-ignorado" "NEEDS_USER_ACTION" "req" "harness/local/env.local.yaml não está ignorado pelo Git: o repositório foi montado incompleto; rode ./scripts/new-student-repo.sh" "KI-034"
+  fi
+fi
+# Copilot: configuração do MCP público (somente existência; nunca imprime o conteúdo).
+if [ -f "$HOME/.infinity-rules-mcp/config.json" ]; then record "copilot-mcp-config" "OK" "rec" "~/.infinity-rules-mcp/config.json presente"; else record "copilot-mcp-config" "INFO" "rec" "~/.infinity-rules-mcp/config.json ausente (será criado pelo setup guiado no Copilot)" "KI-035"; fi
+
+# Copilot: origem do plugin de autoria pelo manifesto instalado (somente leitura, sem credenciais).
+PLG_DIR="$(find "$HOME/.copilot/installed-plugins" -maxdepth 2 -type d -name '*infinity-ai-plugins*' 2>/dev/null | head -1)"
+if [ -n "$PLG_DIR" ]; then
+  PLG_JSON="$(find "$PLG_DIR" -maxdepth 3 -name plugin.json -path '*plugin*' 2>/dev/null | head -1)"
+  PLG_REPO="$(grep -E '"repository"' "$PLG_JSON" 2>/dev/null | head -1 | sed -E 's/.*"repository"[[:space:]]*:[[:space:]]*"([^"]*)".*/\1/')"
+  PLG_VER="$(grep -E '"version"' "$PLG_JSON" 2>/dev/null | head -1 | sed -E 's/.*"version"[[:space:]]*:[[:space:]]*"([^"]*)".*/\1/')"
+  case "$PLG_REPO" in
+    *github.com/pegasystems/infinity-ai-plugins*) record "plugin-origem-copilot" "OK" "rec" "infinity-authoring $PLG_VER, origem pública (pegasystems/infinity-ai-plugins)" ;;
+    *) record "plugin-origem-copilot" "NEEDS_USER_ACTION" "rec" "origem do plugin não é o repositório público (repository=${PLG_REPO:-vazio}): bloquear escrita até corrigir" "KI-035" ;;
+  esac
+else
+  record "plugin-origem-copilot" "INFO" "rec" "plugin infinity-authoring não encontrado em ~/.copilot/installed-plugins (origem não verificada; bloquear escrita)" "KI-035"
+fi
+
 # Integridade dos arquivos do Spec Kit no repositório.
 SK_MISS=""
 for f in .specify/integration.json .specify/init-options.json .specify/memory/constitution.md .specify/workflows/workflow-registry.json .specify/workflows/speckit/workflow.yml \

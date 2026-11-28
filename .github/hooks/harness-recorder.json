@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "./scripts/hooks/record-event.sh sessionStart",
+        "powershell": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hooks\\record-event.ps1 sessionStart",
+        "timeoutSec": 5
+      }
+    ],
+    "userPromptSubmitted": [
+      {
+        "type": "command",
+        "bash": "./scripts/hooks/record-event.sh userPromptSubmitted",
+        "powershell": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hooks\\record-event.ps1 userPromptSubmitted",
+        "timeoutSec": 5
+      }
+    ],
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "./scripts/hooks/record-event.sh preToolUse",
+        "powershell": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hooks\\record-event.ps1 preToolUse",
+        "timeoutSec": 5
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "bash": "./scripts/hooks/record-event.sh postToolUse",
+        "powershell": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hooks\\record-event.ps1 postToolUse",
+        "timeoutSec": 5
+      }
+    ],
+    "agentStop": [
+      {
+        "type": "command",
+        "bash": "./scripts/hooks/record-event.sh agentStop",
+        "powershell": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hooks\\record-event.ps1 agentStop",
+        "timeoutSec": 5
+      }
+    ],
+    "sessionEnd": [
+      {
+        "type": "command",
+        "bash": "./scripts/hooks/record-event.sh sessionEnd",
+        "powershell": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hooks\\record-event.ps1 sessionEnd",
+        "timeoutSec": 5
+      }
+    ]
+  }
+}

@@ -9,6 +9,7 @@
 .agents/skills/pega-intake-workbench
 .agents/skills/pega-preflight
 .agents/skills/pega-security-requirements
+.agents/skills/pega-setup-guiado
 .agents/skills/pega-spec-to-authoring-plan
 .agents/skills/pega-speckit-flow
 .agents/skills/pega-status-update
@@ -26,6 +27,7 @@
 .claude/skills/pega-intake-workbench
 .claude/skills/pega-preflight
 .claude/skills/pega-security-requirements
+.claude/skills/pega-setup-guiado
 .claude/skills/pega-spec-to-authoring-plan
 .claude/skills/pega-speckit-flow
 .claude/skills/pega-status-update
@@ -44,6 +46,7 @@
 .github/skills/pega-intake-workbench
 .github/skills/pega-preflight
 .github/skills/pega-security-requirements
+.github/skills/pega-setup-guiado
 .github/skills/pega-spec-to-authoring-plan
 .github/skills/pega-speckit-flow
 .github/skills/pega-status-update

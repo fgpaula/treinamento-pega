@@ -16,3 +16,6 @@ harness/local/java-tool-options.txt
 # Specs: só o template fica versionado; as specs ficam em pasta local
 specs/*
 !specs/_template/
+
+# hooks do harness (estado e logs locais)
+harness/local/hook-*.local*

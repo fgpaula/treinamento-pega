@@ -99,10 +99,11 @@ do_codex() {
 do_copilot() {
   echo "Copilot (VS Code)"
   if [ -z "$JOPTS" ]; then ok "nada a configurar (sem proxy)"; return; fi
-  warn "a configuracao automatica do Copilot ainda nao foi validada; nada sera alterado."
+  warn "a configuracao automatica de PROXY no Copilot ainda nao foi validada; nada sera alterado."
   info "caminho conhecido (fragil): env.JAVA_TOOL_OPTIONS no .mcp.json do plugin instalado em ~/.copilot/installed-plugins (uma atualizacao do plugin sobrescreve)."
   info "valor: $JOPTS"
   info "preferivel (a validar): alias local via copilot mcp add --env, como no Codex. Ver KI-004."
+  info "plugin publico infinity-authoring 0.2.2: o host fica em ~/.infinity-rules-mcp/config.json (validado em teste); reinicie o cliente depois de mudar. Ver KI-035."
 }
 
 case "$TARGET" in

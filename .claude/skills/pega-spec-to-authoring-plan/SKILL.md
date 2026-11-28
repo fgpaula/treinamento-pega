@@ -25,7 +25,7 @@ Leia `harness/context/pega-best-practices.md`. Ele define a escada de escolha do
    b. busque no catálogo do runtime (`list-skills`) as **Rule Skills**, **References** e **Examples** do tipo de regra que você está considerando e leia as que se aplicam;
    c. procure no discovery (somente leitura) regras semelhantes já existentes na aplicação.
 4. Para cada requisito, escolher o tipo de regra percorrendo a escada de `pega-best-practices.md` e registrar **o degrau em que parou**, citando a skill ou o exemplo que sustenta a escolha.
-4. Listar cada regra a criar ou alterar, com tipo, nome, operação, requisito atendido e teste previsto.
+4. Listar cada regra a criar ou alterar, com tipo, nome, operação, requisito atendido e teste previsto, **e a coluna "Existe hoje? (ruleset/versão) e decisão"**, preenchida pelo gate de existência (`harness/gates/phase-gates.md`). Plano sem essa coluna não vai para aprovação.
 5. Separar o que o agente cria do que é manual (ver `harness/context/mcp-authoring-limits.md` e `harness/context/data-object-playbook.md`) e marcar o teste manual correspondente.
    - **Data object:** na fase de authoring, chamar a skill `pega-data-object` (receita principal: `create-case` sem content + `perform-action` em `pzCollectRuleDefaults`, verificada em PXDO-2). O plano só registra quais data objects criar, na ordem de dependência.
    - **Referência entre data objects:** na fase de authoring, chamar a skill `pega-data-reference`. O plano registra origem, campo e alvo, e marca as ressalvas (grade de Records, Rule-Obj-Association, obrigatoriedade) como não verificadas.

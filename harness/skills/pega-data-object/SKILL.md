@@ -6,6 +6,9 @@ description: >-
 
 # pega-data-object
 
+> **Antes de criar qualquer classe, data object ou propriedade:** aplicar o gate de existência (`harness/gates/phase-gates.md`). Se já existe (inclusive em outra branch), parar e perguntar; não criar duplicata.
+
+
 **Fase:** authoring (fase 5), depois do plano de authoring aprovado.
 **Entrada:** nome do data object, rótulo, descrição e campos (com Name primário por padrão), aplicação-alvo, ID da branch.
 **Saída:** data object criado na branch, relatório final (ver "Relatório final").

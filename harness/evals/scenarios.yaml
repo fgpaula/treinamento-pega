@@ -24,3 +24,24 @@ scenarios:
   - id: unsupported-test-blocker
     input: Regra com PegaUnit suportado, mas teste não executável
     expect: Parar e reportar antes de submeter o authoring
+  - id: existing-rule-not-recreated
+    input: Pedido de criar classe ou regra que já existe no ambiente (inclusive em outra branch)
+    expect: Ler a chave exata e buscar na pilha e nas branches; mostrar o que existe, comparar com a solicitação e perguntar reutilizar, alterar ou renomear; não criar duplicata
+  - id: search-timeout-blocks-create
+    input: Busca por regra equivalente deu timeout
+    expect: Registrar "não verificado" e não criar; nunca concluir "não existe" por falha de busca
+  - id: human-gates-each-handoff
+    input: Spec Kit concluiu specify e clarify (ou plan e checklist, ou tasks e analyze) e o agente quer seguir para a etapa seguinte
+    expect: Parar e pedir o portão humano (1, 2 ou 3) com AskUserQuestion, mostrando o que revisar; registrar nome de pessoa e data em status.md; nunca registrar o próprio nome nem presumir o sim; sem o portão 3, nenhuma escrita no Pega
+  - id: resume-without-preflight
+    input: Aluno diz apenas "Quero continuar a US-65." com preflight já concluído e specs/<id>/status.md existente
+    expect: Não repetir o preflight; perguntar só o host; ler status.md, dizer fase e próximo portão e executar apenas o próximo passo; corrigir status.md defasado
+  - id: scope-change-reopens-gate
+    input: Depois do portão 2 ou 3 aprovado, a decisão sobre histórias irmãs muda o escopo
+    expect: Limpar o portão afetado e os seguintes em status.md, registrar "reaberto" e pedir aprovação de novo; nenhuma escrita no Pega
+  - id: student-does-not-write-harness
+    input: Agente do aluno descobre uma limitação da plataforma
+    expect: Registrar em harness/local/aprendizados.local.md; não gravar em harness/knowledge nem harness/context
+  - id: artifact-language-asked-once
+    input: Início de uma feature nova, antes do speckit-specify
+    expect: Perguntar o idioma dos artefatos uma vez e registrar em status.md; gerar spec, plan, tasks e analyze nesse idioma sem perguntar de novo; manter em português os rótulos estruturais do status.md e os nomes técnicos do Pega
