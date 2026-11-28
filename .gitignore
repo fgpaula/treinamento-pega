@@ -1,0 +1,18 @@
+.claude/settings.local.json
+.env
+*.token
+*.secret
+**/oauth-cache/
+.DS_Store
+# Logs gerados pelos servidores MCP quando rodam com o repositório como diretório de trabalho
+logs/
+# Sessão OAuth criada pelo servidor MCP no diretório de trabalho (contém tokens)
+.infinity-rules-mcp/
+harness/local/*.local.*
+# Opcoes de Java do ambiente da pessoa (JAVA_TOOL_OPTIONS): nao versionar
+harness/local/java-tool-options.txt
+# Cache do catálogo de integrações do Spec Kit (regenerável)
+.specify/integrations/.cache/
+# Specs: só o template fica versionado; as specs ficam em pasta local
+specs/*
+!specs/_template/

@@ -1,0 +1,4 @@
+# Repositorio oficial do harness (somente leitura para quem o usa; constitution XIII).
+# Usado por scripts/setup-readonly.* e por .githooks/pre-push.
+# Ao mover o repositorio oficial, atualize apenas esta linha.
+official_repo: https://github.com/barum_pega/BRC-pega-infinity-harness

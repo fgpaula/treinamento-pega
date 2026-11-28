@@ -1,0 +1,23 @@
+# Quebras de linha: o harness depende de LF em qualquer sistema.
+# Scripts bash com CRLF quebram ("\r: command not found") e o sync compara conteúdo por hash.
+* text=auto
+
+# Scripts e arquivos lidos por agentes, pelo sync e pelo Spec Kit: sempre LF
+*.sh   text eol=lf
+*.md   text eol=lf
+*.yaml text eol=lf
+*.yml  text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+.specify/** text eol=lf
+.harness-managed text eol=lf
+.githooks/* text eol=lf
+
+# PowerShell: CRLF é o padrão do Windows
+*.ps1  text eol=crlf
+
+# Binários
+*.png  binary
+*.pdf  binary
+*.xlsx binary
+*.docx binary

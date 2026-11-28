@@ -1,0 +1,57 @@
+# Registro de integrações. Fonte neutra; os formatos por ferramenta são gerados na Parte 2.
+# Nunca colocar tokens ou segredos aqui. OAuth é individual.
+# status: confirmed | to-confirm
+version: 0
+integrations:
+  - id: pega-authoring-mcp
+    purpose: Discovery e authoring em Pega Infinity 26
+    plugin_source:                         # decisão do mantenedor, 2026-11-16
+      adopted: plugin público do repositório pegasystems/infinity-ai-plugins, plugin infinity-authoring
+      installed_now: canal experimental interno da Pega, acesso por SSO — não adotado
+      rule: para MCP de autoria Pega, usar sempre o plugin público; se a origem instalada não for a pública, o preflight avisa e para antes de escrita
+      version_rule: sempre a versão pública mais recente; se a instalada estiver atrás, o preflight avisa e para antes de escrita. Versões 0.0.x e canal interno são só histórico (segurança/compliance). Decisão do mantenedor, 2026-11-16.
+      latest_public_verified: { version: "0.2.2", date: "2026-11-16", sources: "npm @pega/infinity-authoring-plugin dist-tag latest = 0.2.2; GitHub pegasystems/infinity-ai-plugins, release-0.2.2 marcada Latest (publicada 2026-11-05)" }
+      plan: harness/context/plano-plugin-publico.md
+    server_name: pega-infinity-authoring   # id do plugin instalado hoje; após migração, o público se chama infinity-authoring (ver plano)
+    observed_names:                        # como cada ferramenta expõe o mesmo servidor (testes de fumaça, 2026-11)
+      codex: mcp__pega_infinity_authoring  # hífens viram sublinhados no namespace
+      claude_code: pega-infinity-authoring # plugin; comando /pega-setup
+      copilot: pega-infinity-authoring     # plugin do VS Code
+    legacy_name: infinity-rule             # prefixo usado nas tools do agente do brc_pega_sdd; verificar se ainda resolve
+    observed_notes: "Claude Code validado de ponta a ponta (login OAuth e list-available-applications, 2026-11-12). Exige JAVA_TOOL_OPTIONS com proxy e trustStoreType=KeychainStore quando a rede corporativa faz inspeção TLS (Zscaler); sem isso a troca de código por token falha (403 do balanceador ou PKIX). Ver harness/local/env.example.yaml. list-skills responde sem login e não prova autenticação. Codex validado (2026-11-12) por alias local: o plugin sobe via codex-runtime/bin/start-server.sh e o Codex não repassa JAVA_TOOL_OPTIONS ao servidor do plugin; solução: codex mcp add pega-infinity-authoring-local --env PEGA_BASE_URL=... --env JAVA_TOOL_OPTIONS=... -- bash <start-server.sh>. Copilot validado (2026-11-12) com JAVA_TOOL_OPTIONS no env do .mcp.json do plugin (~/.copilot/installed-plugins/Pega/pega-infinity-authoring); frágil, pois atualização do plugin sobrescreve; alias local durável pendente (Parte 2). Versão da plataforma Infinity não é verificável pelo MCP (declarada em env.local.yaml)."
+    access:
+      read: default
+      write: only after approved authoring plan, only in ChangeRequest branch
+    environment: per-developer       # o ambiente Pega é de cada pessoa; ver harness/local/
+    auth: OAuth individual
+    verify: listar ferramentas do servidor e confirmar aplicação e versão
+    changerequest_enforcement: confirmed-for-rule-writes   # plugin 0.0.x (verificado em 2026-11): create-rule, update-rule e copy-rule exigem changeRequestID (erro "changeRequestID is required"); a skill methodology-change-request-workflow existia nesse plugin. Plugin 0.2.2 (verificado em 2026-11-16, sessão com o plugin infinity-authoring 0.2.2, perfil isolado; ver mcp-limitations.md seção "Plugin público 0.2.2"): o schema de create-rule, update-rule e copy-rule exige branchID e changeDescription, sem changeRequestID; a skill methodology-change-request-workflow não existe no catálogo. Não verificado: se o servidor valida a existência da branch informada.
+    write_tools_without_changerequest: [create-case, perform-action, trigger-optional-process]   # gravam estado de caso, não regras; create-case é como nasce o ChangeRequest
+    context_tools: [set-application-alias, clear-application-alias, switch-application-context]   # não gravam regra, mas mudam o roteamento
+    branch_id_rule: "3-16 caracteres, não começa com px/py/pz; branch, ruleset e versão usam o mesmo valor (fonte: methodology-change-request-workflow, do plugin 0.0.x; no plugin 0.2.2, verificado em 2026-11-16 (ver mcp-limitations.md, seção "Plugin público 0.2.2"): a skill não existe no catálogo)"
+    changerequest_open_question: o servidor valida que o ChangeRequest está em Open-Authoring e que a regra cai na branch dele? (schema não diz; testar em ambiente descartável)
+    status: to-confirm
+  - id: agile-studio-mcp
+    purpose: Work items, Goals e conversas
+    access: { read: default, write: ask }
+    auth: OAuth individual
+    verify: consultar um work item conhecido
+    optional: true
+    status: to-confirm
+  - id: pega-agile-workbench
+    purpose: User Stories do Workbench (via Pega MCP, sem servidor próprio)
+    access: { read: default, write: none }
+    note: não confundir com Agile Studio; consulta paginada por aplicação e etapa
+    status: to-confirm
+  - id: knowledgehub-mcp
+    purpose: Documentação interna
+    access: { read: default, write: ask }
+    auth: OAuth 2.0
+    optional: true
+    status: to-confirm
+  - id: github
+    purpose: Repositórios de código, PRs e issues
+    access: { read: default, write: ask }
+    auth: gh auth login
+    verify: gh auth status
+    status: confirmed
