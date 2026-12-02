@@ -25,7 +25,7 @@ Leia `harness/context/pega-best-practices.md`. Ele define a escada de escolha do
    b. busque no catálogo do runtime (`list-skills`) as **Rule Skills**, **References** e **Examples** do tipo de regra que você está considerando e leia as que se aplicam;
    c. procure no discovery (somente leitura) regras semelhantes já existentes na aplicação.
 4. Para cada requisito, escolher o tipo de regra percorrendo a escada de `pega-best-practices.md` e registrar **o degrau em que parou**, citando a skill ou o exemplo que sustenta a escolha.
-4. Listar cada regra a criar ou alterar, com tipo, nome, operação, requisito atendido e teste previsto, **e a coluna "Existe hoje? (ruleset/versão) e decisão"**, preenchida pelo gate de existência (`harness/gates/phase-gates.md`). Plano sem essa coluna não vai para aprovação.
+4. Listar cada regra a criar ou alterar, com tipo, nome, operação, requisito atendido e teste previsto, **e a coluna "Existe hoje? (ruleset/versão) e decisão"**, preenchida pelo gate de existência (`harness/gates/phase-gates.md`). Plano sem essa coluna não vai para aprovação. **Regra existente e igual ao confirmado entra como "existe, sem mudança" e não gera operação nem tarefa**; só criar ou alterar vira linha de authoring. **Se não sobrar nenhuma operação, o plano diz "sem authoring" e o fluxo termina com a evidência da leitura (sem CR e sem branch).**
 5. Separar o que o agente cria do que é manual (ver `harness/context/mcp-authoring-limits.md` e `harness/context/data-object-playbook.md`) e marcar o teste manual correspondente.
    - **Data object:** na fase de authoring, chamar a skill `pega-data-object` (receita principal: `create-case` sem content + `perform-action` em `pzCollectRuleDefaults`, verificada em PXDO-2). O plano só registra quais data objects criar, na ordem de dependência.
    - **Referência entre data objects:** na fase de authoring, chamar a skill `pega-data-reference`. O plano registra origem, campo e alvo, e marca as ressalvas (grade de Records, Rule-Obj-Association, obrigatoriedade) como não verificadas.
@@ -47,3 +47,10 @@ Não escreve nada no Pega. O plano precisa ser aprovado antes da fase 5. Não co
 ## Origem
 
 Novo; escada de decisão baseada em `harness/context/pega-best-practices.md`.
+
+## Regras v0.3.2
+
+1. **Colunas novas na tabela de escritas:** `Chave derivada` (classe e nome, usados na verificação, na criação e na releitura; item 76), `Risco` (baixo, individual ou proibido, ver `pega-changerequest-authoring`; item 73), `Depende de` e `Tipo` (lógica ou dado de ambiente; item 77), `Quando recalcula` (propriedade derivada ou cópia; item 82).
+2. **Uma só aplicação dispensa a pergunta da convenção de camadas (itens 33 e 35).** Com uma única aplicação, a camada vem do ruleset da branch da mudança e nada se pergunta; a pergunta de `convencao-de-camadas.local.md` vale só com mais de uma aplicação. O host do ambiente é perguntado **uma vez por sessão** e gravado no `contexto.md`.
+3. **Evidências em tabela dentro do plano** (fato, fonte, data, verificado); sem `research.md` separado (ver `pega-speckit-flow`, regra 2).
+4. **Mais de 5 regras:** avise no portão 2 (item 41).

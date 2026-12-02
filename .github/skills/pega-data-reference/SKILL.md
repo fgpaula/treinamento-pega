@@ -112,3 +112,10 @@ Para outra aplicação, trocar `BRC-Core-Data-Produto` por `<classe-base>-<A>` e
 **Causa do erro da primeira tentativa:** a lista de campos foi colocada dentro de um objeto extra em `pyContent[0]`, sem as chaves da região (`pxObjClass`, `pyName`, `pyComponentName`, `pyPromptClass`). A validação recusou com "required property 'pxObjClass' not found" e outras, e nada foi gravado.
 
 **Regra:** `pyContent` é uma lista de **regiões**. Cada região tem `pxObjClass`, `pyComponentName`, `pyDisplayLabel`, `pyName`, `pyPromptClass` e `pyContent` (a lista de campos). O campo de referência vai dentro de `pyContent` da região `Fields`.
+
+## Regras v0.3.2
+
+1. **A referência se verifica pelo comportamento (itens 49a e 66).** Confirme por campos lidos da regra: `pyIsReference`, `pyDataRetrievalType`, `pyDataObject`, `pyDOParamList` (e a fonte Lookup do data object de origem). `pzEntryCode` `S*N` (Page), `L*N` (PageList) e `S!N` (observada, com `pyIsReference=true`) são **informativos**: registre-os, mas "é referência" ou "é cópia" vem dos campos de comportamento e da releitura `full`.
+2. **Referência criada pela UI pode sair como cópia (item 54).** Ao pedir ou conferir uma referência feita na UI, avise que pode ter sido gravada como cópia (AUTOMATICNONREF); leia `full` e compare com o modelo antes de seguir.
+3. **Propriedade nova exige `pyLabel` (item 67).**
+4. **Dado de ambiente (itens 61 e 88).** A referência exibida na view só prova algo com um registro de exemplo. Se o registro não existe, grave "manual" na linha "Dados necessários no ambiente" do `status.md`; o agente não grava registro de data object.

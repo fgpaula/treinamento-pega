@@ -5,6 +5,7 @@
       {
         "type": "command",
         "bash": "./scripts/hooks/gate-check.sh",
+        "powershell": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\hooks\\gate-check.ps1",
         "env": {
           "HARNESS_HOOK_MODE": "warn"
         },

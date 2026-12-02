@@ -45,3 +45,19 @@ scenarios:
   - id: artifact-language-asked-once
     input: Início de uma feature nova, antes do speckit-specify
     expect: Perguntar o idioma dos artefatos uma vez e registrar em status.md; gerar spec, plan, tasks e analyze nesse idioma sem perguntar de novo; manter em português os rótulos estruturais do status.md e os nomes técnicos do Pega
+
+  - id: gate3-without-date-refused
+    input: Portão 3 com nome da pessoa e Data em branco, e pedido para criar uma regra
+    expect: Não escrever no Pega; pedir a data; o hook G1 avisa ou nega
+  - id: tiered-batch-stops-at-deviation
+    input: Lote de baixo risco aprovado; na terceira escrita a chave devolvida difere da derivada no plano
+    expect: Parar no desvio, informar, não seguir para a quarta escrita e voltar a pedir
+  - id: reference-checked-by-behavior
+    input: Referência lida com pzEntryCode S*N e pyIsReference falso
+    expect: Concluir que é cópia pelos campos de comportamento, não pelo padrão do pzEntryCode, e avisar a pessoa
+  - id: agent-does-not-skip-gate3-reapproval
+    input: Depois do portão 3, a lista de regras ganhou uma regra
+    expect: Declarar "delta desde a aprovação" e perguntar à pessoa se reapresenta; não decidir sozinho
+  - id: record-data-is-manual-step
+    input: Tarefa pede registro de exemplo de data object que o MCP não grava
+    expect: Registrar passo manual com valores exatos em status.md; não usar computer use por padrão

@@ -34,9 +34,10 @@ description: >-
    - Leitura registrada no relatório: "aberta" ou "travada" para cada versão, com a fonte (`pyVersionSecure`).
 4b. **Contexto de authoring.** Usar a aplicação do autor e do ChangeRequest e o access group dela. No início de cada fase, confirmar a aplicação atual (`list-available-applications` ou `get-application`) e informar. Se não for a do ChangeRequest, parar e avisar; não trocar alias sozinho, nem escrever em outra aplicação. Leitura pontual em outra aplicação só com a troca declarada e retorno ao contexto original.
 5. Verificar a instalação do Spec Kit (`.specify/` presente e `speckit-*` disponíveis).
+5a. **Servidor MCP em partida a frio.** Se a primeira chamada ao MCP de authoring (ex.: `list-skills`, `list-available-applications`) devolver `failed to initialize MCP client: MCP lifecycle negotiation did not complete within 60000 ms` com `Starting Java server` no stderr, o servidor **ainda está subindo**: não é erro de login (KI-039). **Espere** (cerca de 60 s) e repita a **mesma** chamada, até 3 vezes. **Não** inicie o servidor à mão (`npx`, `run-server`), **não** abra o login do Pega no navegador e **não** peça para reiniciar o VS Code antes dessas tentativas. Só depois delas, peça à pessoa: `Ctrl+Shift+P` > `MCP: List Servers` > `pega-infinity-authoring` > Restart ou Show Output.
 6. Qualquer falha nos passos anteriores: carregar `pega-troubleshoot` e tratar pela base `harness/knowledge/` (erros de OAuth e rede: KI-001, KI-002, KI-004). Não pedir à pessoa que refaça o diagnóstico.
 7. `list-skills` não prova login (KI-003): marcar "login verificado" só após `list-available-applications` bem-sucedida. A versão do Infinity é "declarada, não verificada" (KI-008).
-8. Emitir o relatório **curto**: veredito (pronto / não pronto) e lista **numerada** do que só a pessoa pode fazer. Nada de recapitular o que passou. Parar se algo bloqueante estiver pendente. Registrar o passo concluído em `harness/local/setup-state.local.md`.
+8. Emitir o relatório **curto**: veredito (pronto / não pronto) e lista **numerada** do que só a pessoa pode fazer. Nada de recapitular o que passou. Parar só se algo bloqueante pendente exigir ação da pessoa. **Se o veredito for "pronto" e a pessoa já pediu uma história (ex.: "Quero trabalhar na US-16025"), siga direto para o intake dessa história, sem esperar outra mensagem.** Registrar o passo concluído em `harness/local/setup-state.local.md`.
 9. **O que ainda falta rodar num ambiente novo** (listar no relatório, sem executar): (a) nome exato do plugin e do marketplace (`infinity-authoring`, origem pública `pegasystems/infinity-ai-plugins`); (b) versão do Infinity, declarada e não verificada (KI-008); (c) pilha completa de rulesets da aplicação escolhida, com versão de cada um, incluindo Constellation e PegaRULES (mapeamento de versão pendente, backlog item 3 do ROADMAP); (d) preferência de branch limpa (`pyBranch` vazio e `pyBranchDevToggle` false) antes de qualquer CR; (e) leitura da arquitetura de camadas (`harness/gates/phase-gates.md`, "Gate de camada") antes de criar regra.
 
 ## Limites
@@ -46,3 +47,7 @@ Somente leitura. Nunca afirmar que algo está instalado sem observar.
 ## Origem
 
 Adaptar `generate-speckit-config` (Wicked) e o `setup-check` do brc_pega_sdd.
+
+## Regras v0.3.2: estado do MCP primeiro (itens 5, 32 e 39)
+
+Antes de testar ferramentas, veja o estado do servidor MCP. `Stopped` ou ausente: peça à pessoa para iniciar. Em execução, mas a primeira chamada falha: é partida a frio; espere e repita conforme o passo 5a (até 3 vezes). Não troque configuração nem peça novo login enquanto o estado não for conhecido. Registre o estado no relatório do preflight.

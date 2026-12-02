@@ -41,7 +41,7 @@ Aplicar antes de qualquer `speckit-specify` de uma spec nova. Sem a resposta, o 
    - Dizer que a lista é "o que o MCP mostra para o operador logado", sem afirmar que é a permissão exata.
 2. **Perguntar: "branch nova ou reutilizar?"** Sempre pergunte com AskUserQuestion, mesmo que o pedido da pessoa mencione "nova"; a frase do pedido não substitui a resposta. Se a classe da história já está em ruleset de branch, cite essa branch como opção "reutilizar" (risco do KI-029 em branch nova).
    - Reutilizar: escolher um CR em Open-Authoring da lista; confirmar que a aplicação do CR é a da spec; avisar que a preferência de branch do operador tem de estar ligada nela (`pyBranch` e `pyBranchDevToggle`).
-   - Nova: pedir o ID (3 a 16 caracteres, sem começar com `px`, `py` ou `pz`, sem reaproveitar resíduo; um ID com hífen, como `US-65`, é "não verificado" até a primeira leitura) e exigir CR novo. O preflight confere que a preferência está limpa antes do `create-case`.
+   - Nova: pedir o ID (3 a 16 caracteres, sem começar com `px`, `py` ou `pz`, sem reaproveitar resíduo; um ID com hífen, como `US-65`, é "não verificado" até a primeira leitura) e registrar que um CR novo será criado **depois do portão 3**. **Nesta etapa não crie ChangeRequest nem branch**: `create-case` e `perform-action` do CR são escrita no Pega e só acontecem com o portão 3 aprovado por uma pessoa (ver "Portões humanos"). O agente confere a preferência de branch limpa imediatamente antes desse `create-case`.
 3. **Registrar a escolha** na spec e em `specs/<id>/status.md`. Sem a resposta, o fluxo não avança.
 
 ## Regras
@@ -85,6 +85,7 @@ Vale para as fases 3 a 6 e para qualquer passo manual no Data Designer (ver `con
 1. **Chave exata:** `get-rule` com a chave completa (tipo, classe, nome, e versão do ruleset quando o tipo exige). Resposta "não encontrada" só vale para essa chave.
 2. **Busca por nome e função:** `search` ou `list-rules` por classe, com e sem acento e em caixa diferente (ex.: `PessoaFísica`, `PessoaFisica`). A busca precisa considerar a pilha inteira (`ownership` = `stack`) **e os rulesets de branch**, não só a branch do CR (a classe de Pessoa Física da US-65 estava em `Onboarding_Branch_BP-1`).
 3. **Comparar a solicitação com o que existe:** campo a campo (nome, tipo, referência), com o ruleset e a versão de origem. Registrar a tabela "existe / diverge / falta".
+3a. **Igual não se copia (decisão do mantenedor, 2026-11-28).** Se o que existe já corresponde ao confirmado (tabela "existe / diverge / falta" sem divergência nem falta), a decisão é **reutilizar sem mudar**: nenhuma escrita, nenhuma cópia para a branch, nenhuma tarefa de authoring para essa regra. Só entra no plano, no `tasks.md` e na branch o que **diverge ou falta**. A opção "alterar o existente" só é oferecida com diff real; `copy-rule` para a branch é feito apenas para a regra que será alterada naquele passo, nunca para "carregar o modelo inteiro".
 4. **Decidir com a pessoa, por AskUserQuestion:** reutilizar sem mudar; alterar o existente (mostrar o diff e a branch onde a alteração cai); ou criar com outro nome (justificar). Não há quarta opção. Sem a resposta, não escreve.
 5. **Lista incompleta é "não verificado".** Se uma leitura deu timeout ou a busca foi parcial, o resultado é "não verificado" e bloqueia a criação. Nunca concluir "não existe" por falha de busca.
 6. **Registrar no plano e no `status.md`** o resultado por regra (existe? onde? decisão). O plano sem essa coluna não é aprovável.
@@ -123,3 +124,11 @@ Arquivo: `harness/local/convencao-de-camadas.local.md` (local, não versionado).
 4. **Sem convenção gravada, o gate não libera decisão de camada.** O agente pode criar o plano com "a definir" apenas para os itens não decididos, e nunca cria regra nesses itens.
 
 Limites: sem commit; sem escrita no Pega; a convenção não é presumida a partir de outra aplicação ou de outro projeto.
+
+## Portão 3 e escrita no Pega (v0.3.2)
+
+- A aprovação precisa de Quem (pessoa) **e** Data; em Observação, a versão aprovada (número de escritas e data do `tasks.md`).
+- A linha "Dados necessários no ambiente" do `status.md` não pode estar `pendente`.
+- O checklist é mostrado como "X de Y"; a pessoa sabe quando o X é zero.
+- O portão aprova a lista de escritas com a classe de risco de cada uma. Em `tiered`, o lote de baixo risco tem um "sim" e para no primeiro desvio; risco individual pede "sim" por escrita; ruleset base é proibido.
+- Mudança depois da aprovação (lista, chave, dependência, objeto de outra história, escopo): o agente declara o delta e a **pessoa** decide se reapresenta o portão.

@@ -157,7 +157,7 @@ else {
 # 5. Git Bash e dependencias dos scripts do Spec Kit dentro dele (jq, python3)
 $bash = Find-Fallback @('C:\Program Files\Git\bin\bash.exe', 'C:\Program Files (x86)\Git\bin\bash.exe', "$env:LOCALAPPDATA\Programs\Git\bin\bash.exe")
 if ($bash) {
-    Add-Item 'git-bash' 'OK' 'req' 'Git Bash encontrado' $null
+    Add-Item 'git-bash' 'OK' 'req' ("Git Bash encontrado: " + $bash) $null
     # Sem aspas duplas dentro do comando: o PowerShell 5.1 as perde ao chamar um executavel nativo (bash.exe).
     # O Spec Kit (common.sh, _python3_command) aceita python3, python ou "py -3"; o jq e o leitor principal de JSON.
     $inner = & $bash -lc 'command -v jq >/dev/null 2>&1 && echo JQ; if python3 --version >/dev/null 2>&1; then echo PYR=python3; elif python --version >/dev/null 2>&1; then echo PYR=python; elif py -3 --version >/dev/null 2>&1; then echo PYR=py-3; fi' 2>&1 | Out-String
